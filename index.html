@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Gelir Gider Sistemi</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="header-top">
+
+                <div>
+
+                    <h1>Gelir Gider Sistemi</h1>
+
+                    <p>
+                        Gelirlerini, giderlerini ve KDV durumunu
+                        aylık olarak takip et.
+                    </p>
+
+                </div>
+
+                <div class="month-select-box">
+
+                    <label>Dönem</label>
+
+                    <select id="aktifAy"></select>
+<button
+class="backup-btn"
+onclick="jsonIndir()">
+
+    Yedek İndir
+
+</button>
+
+<button
+class="print-btn"
+onclick="window.print()">
+
+    Çıktı Al
+
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PANELLER -->
+
+        <div class="dashboard">
+
+            <!-- GELİRLER -->
+
+            <div class="panel">
+
+                <h2>Gelirler</h2>
+
+                <div class="form-box">
+
+                    <input
+                    type="text"
+                    id="gelirAdi"
+                    placeholder="Gelir adı">
+
+                    <input
+                    type="number"
+                    id="gelirFiyat"
+                    placeholder="Tutar">
+
+                    <select id="gelirKategori">
+
+                        <option value="Satış">
+                            Satış
+                        </option>
+
+                        <option value="Marketplace">
+                            Marketplace
+                        </option>
+
+                        <option value="Web Site">
+                            Web Site
+                        </option>
+
+                        <option value="Hizmet">
+                            Hizmet
+                        </option>
+
+                        <option value="Diğer">
+                            Diğer
+                        </option>
+
+                    </select>
+
+                    <select id="gelirKdvOrani">
+
+                        <option value="0">
+                            KDV Yok
+                        </option>
+
+                        <option value="1">
+                            %1 KDV
+                        </option>
+
+                        <option value="10">
+                            %10 KDV
+                        </option>
+
+                        <option value="20">
+                            %20 KDV
+                        </option>
+
+                    </select>
+
+                    <button onclick="gelirEkle()">
+                        Gelir Ekle
+                    </button>
+
+                </div>
+
+                <div
+                class="liste"
+                id="gelirListesi"></div>
+
+            </div>
+
+            <!-- GİDERLER -->
+
+            <div class="panel">
+
+                <h2>Giderler</h2>
+
+                <div class="form-box">
+
+                    <input
+                    type="text"
+                    id="giderAdi"
+                    placeholder="Gider adı">
+
+                    <input
+                    type="number"
+                    id="giderFiyat"
+                    placeholder="Tutar">
+
+                    <select id="giderKategori">
+
+                        <option value="Muhasebe">
+                            Muhasebe
+                        </option>
+
+                        <option value="Reklam">
+                            Reklam
+                        </option>
+
+                        <option value="Kargo">
+                            Kargo
+                        </option>
+
+                        <option value="Ürün">
+                            Ürün
+                        </option>
+
+                        <option value="Komisyon">
+                            Komisyon
+                        </option>
+
+                        <option value="Diğer">
+                            Diğer
+                        </option>
+
+                    </select>
+
+                    <select id="giderKdvOrani">
+
+                        <option value="0">
+                            KDV Yok
+                        </option>
+
+                        <option value="1">
+                            %1 KDV
+                        </option>
+
+                        <option value="10">
+                            %10 KDV
+                        </option>
+
+                        <option value="20">
+                            %20 KDV
+                        </option>
+
+                    </select>
+
+                    <button onclick="giderEkle()">
+                        Gider Ekle
+                    </button>
+
+                </div>
+
+                <div
+                class="liste"
+                id="giderListesi"></div>
+
+            </div>
+
+        </div>
+
+        <!-- ALT KARTLAR -->
+
+        <div class="bottom-summary">
+
+            <!-- SOL -->
+
+            <div class="summary-card">
+
+                <small>Toplam Gelir</small>
+
+                <h3 id="toplamGelir">
+                    0 ₺
+                </h3>
+
+                <div class="mini-line"></div>
+
+                <small>Toplam Gider</small>
+
+                <h3 id="toplamGider">
+                    0 ₺
+                </h3>
+
+                <div class="mini-line"></div>
+
+                <small>Net Durum</small>
+
+                <h3 id="netDurum">
+                    0 ₺
+                </h3>
+
+            </div>
+
+            <!-- SAĞ -->
+
+            <div class="summary-card">
+
+                <small>Çıkan KDV</small>
+
+                <h3 id="cikanKdv">
+                    0 ₺
+                </h3>
+
+                <div class="mini-line"></div>
+
+                <small>Giren KDV</small>
+
+                <h3 id="girenKdv">
+                    0 ₺
+                </h3>
+
+                <div class="mini-line"></div>
+
+                <small>Ödenecek KDV</small>
+
+                <h3 id="odenecekKdv">
+                    0 ₺
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
